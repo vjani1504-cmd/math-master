@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🧠 Math Master 500</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --main: #7657ff;
+  --second: #00c6ff;
+  --card: rgba(255,255,255,.95);
+  --text: #202040;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(circle at 15% 15%, #ff6bd6, transparent 25%),
+    radial-gradient(circle at 85% 25%, #4de7ff, transparent 25%),
+    radial-gradient(circle at 50% 100%, #7657ff, transparent 30%),
+    linear-gradient(135deg,#11142e,#29265f);
+
+  transition: .4s;
+}
+
+.game {
+  width: 94%;
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 28px;
+
+  background: var(--card);
+  border-radius: 30px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.4),
+    0 0 35px rgba(100,100,255,.25);
+}
+
+h1 {
+  text-align: center;
+  font-size: 44px;
+  margin: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3fc8,
+      #7657ff,
+      #00c6ff
+    );
+
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  margin: 5px 0 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  padding: 10px 18px;
+  border-radius: 15px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(135deg,var(--main),var(--second));
+}
+
+#level {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--main);
+  margin-top: 20px;
+}
+
+#topic {
+  text-align: center;
+  margin: 8px;
+  font-weight: bold;
+  color: #666;
+}
+
+.progress {
+  height: 14px;
+  background: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#ff42d0,#7657ff,#00c6ff);
+  transition: .4s;
+}
+
+.questionBox {
+  background: linear-gradient(135deg,#f4f1ff,#ecfbff);
+  border: 2px solid #e3e0ff;
+  border-radius: 25px;
+  padding: 30px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+#question {
+  font-size: 38px;
+  font-weight: bold;
+  min-height: 60px;
+  margin: 20px 0;
+}
+
+#ask {
+  font-size: 21px;
+  color: #666;
+}
+
+input {
+  width: 210px;
+  padding: 15px;
+  border: 3px solid var(--main);
+  border-radius: 15px;
+  font-size: 25px;
+  text-align: center;
+  outline: none;
+}
+
+button {
+  border: none;
+  border-radius: 15px;
+  padding: 14px 22px;
+  margin: 8px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+#submitButton {
+  background: linear-gradient(135deg,#7657ff,#4932d4);
+}
+
+#startButton {
+  background: linear-gradient(135deg,#00c853,#00a844);
+}
+
+#nextButton {
+  background: linear-gradient(135deg,#ffb300,#ff7200);
+  display: none;
+}
+
+.secondary {
+  background: #555;
+}
+
+#result {
+  min-height: 45px;
+  margin-top: 15px;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.panel {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #f4f3ff;
+}
+
+.panel h2 {
+  margin-top: 0;
+  color: var(--main);
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 10px;
+  background: white;
+}
+
+.achievement {
+  display: inline-block;
+  padding: 10px;
+  margin: 5px;
+  border-radius: 12px;
+  background: #ddd;
+}
+
+.unlocked {
+  background: linear-gradient(135deg,#ffd54f,#ff9800);
+  color: white;
+}
+
+.themeBtn {
+  min-width: 100px;
+}
+
+.boss {
+  color: #d40000;
+  font-weight: bold;
+}
+
+.locked {
+  opacity: .5;
+}
+
+#celebration {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20,15,60,.9);
+  z-index: 10;
+
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.celebrateBox {
+  padding: 40px;
+  border-radius: 30px;
+  background: linear-gradient(135deg,#7657ff,#ff42d0);
+  box-shadow: 0 0 60px #7657ff;
+}
+
+.celebrateBox h2 {
+  font-size: 45px;
+}
+
+@media(max-width:600px) {
+
+  .game {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  #question {
+    font-size: 28px;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="game">
+
+<h1>🧠 MATH MASTER</h1>
+
+<div class="subtitle">
+500 Levels • No Timer • Become a Legend
+</div>
+
+
+<div class="top">
+
+<div class="badge">
+⭐ XP: <span id="xp">0</span>
+</div>
+
+<div class="badge">
+💎 Coins: <span id="coins">0</span>
+</div>
+
+<div class="badge">
+🔥 Streak: <span id="streak">0</span>
+</div>
+
+<div class="badge">
+🎖️ <span id="rank">Rookie</span>
+</div>
+
+</div>
+
+
+<div id="level">
+Level 1 / 500
+</div>
+
+<div id="topic">
+Basic Addition
+</div>
+
+
+<div class="progress">
+<div id="progressFill"></div>
+</div>
+
+
+<div class="questionBox">
+
+<div id="question">
+Press START to begin!
+</div>
+
+<div id="ask">
+What is the answer?
+</div>
+
+<br>
+
+<input
+id="answer"
+type="number"
+placeholder="Answer"
+>
+
+<br>
+
+<button
+id="submitButton"
+onclick="checkAnswer()"
+>
+✅ SUBMIT
+</button>
+
+<button
+id="startButton"
+onclick="startLevel()"
+>
+🚀 START LEVEL
+</button>
+
+<button
+id="nextButton"
+onclick="nextLevel()"
+>
+🔓 NEXT LEVEL
+</button>
+
+<div id="result"></div>
+
+</div>
+
+
+<div class="menu">
+
+<button class="secondary" onclick="showStats()">
+📊 Stats
+</button>
+
+<button class="secondary" onclick="showAchievements()">
+🏆 Achievements
+</button>
+
+<button class="secondary" onclick="showThemes()">
+🌈 Themes
+</button>
+
+</div>
+
+
+<div id="statsPanel" class="panel">
+
+<h2>📊 Your Stats</h2>
+
+<div class="statRow">
+<span>Level</span>
+<b id="statLevel">1</b>
+</div>
+
+<div class="statRow">
+<span>XP</span>
+<b id="statXP">0</b>
+</div>
+
+<div class="statRow">
+<span>Coins</span>
+<b id="statCoins">0</b>
+</div>
+
+<div class="statRow">
+<span>Correct Answers</span>
+<b id="statCorrect">0</b>
+</div>
+
+<div class="statRow">
+<span>Wrong Answers</span>
+<b id="statWrong">0</b>
+</div>
+
+<div class="statRow">
+<span>Accuracy</span>
+<b id="statAccuracy">0%</b>
+</div>
+
+<div class="statRow">
+<span>Best Streak</span>
+<b id="statBestStreak">0</b>
+</div>
+
+<div class="statRow">
+<span>Rank</span>
+<b id="statRank">Rookie</b>
+</div>
+
+</div>
+
+
+<div id="achievementPanel" class="panel">
+
+<h2>🏆 Achievements</h2>
+
+<div id="achievements"></div>
+
+</div>
+
+
+<div id="themePanel" class="panel">
+
+<h2>🌈 Themes</h2>
+
+<button class="themeBtn" onclick="theme('galaxy')">
+🌌 Galaxy
+</button>
+
+<button class="themeBtn" onclick="theme('ocean')">
+🌊 Ocean
+</button>
+
+<button class="themeBtn" onclick="theme('forest')">
+🌲 Forest
+</button>
+
+<button class="themeBtn" onclick="theme('sunset')">
+🌅 Sunset
+</button>
+
+<button class="themeBtn" onclick="theme('neon')">
+⚡ Neon
+</button>
+
+</div>
+
+</div>
+
+
+<div id="celebration">
+
+<div class="celebrateBox">
+
+<h2 id="celebrateTitle">
+🎉 AMAZING!
+</h2>
+
+<p id="celebrateText">
+Topic Complete!
+</p>
+
+<button onclick="closeCelebration()">
+🚀 CONTINUE
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================
+   GAME SETTINGS
+===================================== */
+
+const TOTAL_LEVELS = 500;
+const QUESTIONS_PER_LEVEL = 5;
+
+
+/* =====================================
+   PLAYER DATA
+===================================== */
+
+let data = JSON.parse(
+  localStorage.getItem("mathMasterData")
+) || {
+
+  level: 1,
+  xp: 0,
+  coins: 0,
+
+  correct: 0,
+  wrong: 0,
+
+  streak: 0,
+  bestStreak: 0,
+
+  achievements: [],
+
+  theme: "galaxy"
+};
+
+
+/* =====================================
+   CURRENT GAME
+===================================== */
+
+let level = data.level;
+let questionNumber = 0;
+let correctAnswer = null;
+
+let gameRunning = false;
+
+
+/* =====================================
+   SAVE
+===================================== */
+
+function save() {
+
+  data.level = level;
+
+  localStorage.setItem(
+    "mathMasterData",
+    JSON.stringify(data)
+  );
+
+}
+
+
+/* =====================================
+   RANDOM
+===================================== */
+
+function random(min,max) {
+
+  return Math.floor(
+    Math.random()*(max-min+1)
+  )+min;
+
+}
+
+
+/* =====================================
+   TOPICS
+===================================== */
+
+const topics = [
+
+"Basic Addition",
+"Subtraction",
+"Multiplication",
+"Division",
+"Factors",
+"Multiples",
+"Prime Numbers",
+"GCF",
+"LCM",
+"Integers",
+"Fractions",
+"Fraction Operations",
+"Decimals",
+"Decimal Operations",
+"Percentages",
+"Ratios",
+"Proportions",
+"Rates",
+"Unit Rates",
+"One-Step Equations",
+"Two-Step Equations",
+"Multi-Step Equations",
+"Algebraic Expressions",
+"Distributive Property",
+"Combining Like Terms",
+"Exponents",
+"Square Roots",
+"Order of Operations",
+"Coordinates",
+"Graphs",
+"Angles",
+"Triangles",
+"Quadrilaterals",
+"Circles",
+"Perimeter",
+"Area",
+"Volume",
+"Surface Area",
+"Pythagorean Theorem",
+"Probability",
+"Mean",
+"Median",
+"Mode",
+"Range",
+"Data & Graphs",
+"Word Problems",
+"Money Problems",
+"Speed",
+"Time",
+"Measurement",
+"Transformations",
+"Symmetry",
+"Scale Drawings",
+"Patterns",
+"Sequences",
+"Mixed Algebra",
+"Mixed Geometry",
+"Mixed Statistics",
+"Grade 8 Master",
+"Expert Challenge",
+"INSANE Challenge"
+];
+
+
+/* =====================================
+   TOPIC FOR LEVEL
+===================================== */
+
+function getTopic(level) {
+
+  let index =
+    Math.floor((level-1)/8);
+
+  return topics[
+    Math.min(index,topics.length-1)
+  ];
+}
+
+
+/* =====================================
+   RANK
+===================================== */
+
+function getRank() {
+
+  if(data.xp >= 100000)
+    return "👑 Legend";
+
+  if(data.xp >= 50000)
+    return "☠️ Grandmaster";
+
+  if(data.xp >= 25000)
+    return "🔥 Master";
+
+  if(data.xp >= 12000)
+    return "⚡ Expert";
+
+  if(data.xp >= 6000)
+    return "🎓 Scholar";
+
+  if(data.xp >= 2500)
+    return "📚 Student";
+
+  if(data.xp >= 1000)
+    return "🎯 Learner";
+
+  return "🌱 Rookie";
+}
+
+
+/* =====================================
+   XP
+===================================== */
+
+function addXP(amount) {
+
+  data.xp += amount;
+
+  updateUI();
+
+}
+
+
+/* =====================================
+   COINS
+===================================== */
+
+function addCoins(amount) {
+
+  data.coins += amount;
+
+  updateUI();
+
+}
+
+
+/* =====================================
+   ACHIEVEMENTS
+===================================== */
+
+const achievementList = [
+
+{
+ id:"first",
+ name:"🌟 First Victory",
+ condition:()=>data.correct>=1
+},
+
+{
+ id:"ten",
+ name:"🏆 10 Correct",
+ condition:()=>data.correct>=10
+},
+
+{
+ id:"fifty",
+ name:"🔥 50 Correct",
+ condition:()=>data.correct>=50
+},
+
+{
+ id:"hundred",
+ name:"💯 100 Correct",
+ condition:()=>data.correct>=100
+},
+
+{
+ id:"streak5",
+ name:"🔥 5 Streak",
+ condition:()=>data.bestStreak>=5
+},
+
+{
+ id:"streak10",
+ name:"🔥🔥 10 Streak",
+ condition:()=>data.bestStreak>=10
+},
+
+{
+ id:"level10",
+ name:"🔓 Level 10",
+ condition:()=>data.level>=10
+},
+
+{
+ id:"level50",
+ name:"🚀 Level 50",
+ condition:()=>data.level>=50
+},
+
+{
+ id:"level100",
+ name:"👑 Level 100",
+ condition:()=>data.level>=100
+},
+
+{
+ id:"level250",
+ name:"💀 Level 250",
+ condition:()=>data.level>=250
+},
+
+{
+ id:"level500",
+ name:"🏆 ULTIMATE",
+ condition:()=>data.level>=500
+}
+
+];
+
+
+function checkAchievements() {
+
+  achievementList.forEach(a=>{
+
+    if(
+      !data.achievements.includes(a.id)
+      &&
+      a.condition()
+    ) {
+
+      data.achievements.push(a.id);
+
+      addXP(100);
+      addCoins(50);
+
+      document.getElementById("result").innerHTML =
+        "🏆 ACHIEVEMENT UNLOCKED!<br>"+
+        a.name;
+
+    }
+
+  });
+
+  save();
+}
+
+
+/* =====================================
+   QUESTION GENERATORS
+===================================== */
+
+function addition() {
+
+  let a=random(1,20);
+  let b=random(1,20);
+
+  return {
+    text:`${a} + ${b} = ?`,
+    answer:a+b
+  };
+
+}
+
+
+function subtraction() {
+
+  let a=random(10,50);
+  let b=random(1,a);
+
+  return {
+    text:`${a} − ${b} = ?`,
+    answer:a-b
+  };
+
+}
+
+
+function multiplication() {
+
+  let a=random(2,12);
+  let b=random(2,12);
+
+  return {
+    text:`${a} × ${b} = ?`,
+    answer:a*b
+  };
+
+}
+
+
+function division() {
+
+  let b=random(2,12);
+  let answer=random(2,12);
+
+  return {
+    text:`${b*answer} ÷ ${b} = ?`,
+    answer:answer
+  };
+
+}
+
+
+function factors() {
+
+  let n=random(10,50);
+
+  let f=[];
+
+  for(let i=1;i<=n;i++)
+    if(n%i===0)
+      f.push(i);
+
+  let answer=f[random(0,f.length-1)];
+
+  return {
+    text:`Which factor of ${n} is ${answer}?`,
+    answer:answer
+  };
+
+}
+
+
+function prime() {
+
+  let n=random(10,60);
+
+  while(!isPrime(n))
+    n=random(10,60);
+
+  return {
+    text:`What is the smallest prime factor of ${n}?`,
+    answer:1
+  };
+
+}
+
+
+function isPrime(n) {
+
+  if(n<2) return false;
+
+  for(let i=2;i<=Math.sqrt(n);i++)
+    if(n%i===0)
+      return false;
+
+  return true;
+
+}
+
+
+function gcf() {
+
+  let a=random(10,50);
+  let b=random(10,50);
+
+  let answer=1;
+
+  for(let i=1;i<=Math.min(a,b);i++)
+    if(a%i===0 && b%i===0)
+      answer=i;
+
+  return {
+    text:`GCF of ${a} and ${b} = ?`,
+    answer:answer
+  };
+
+}
+
+
+function lcm() {
+
+  let a=random(2,12);
+  let b=random(2,12);
+
+  let n=Math.max(a,b);
+
+  while(n%a!==0 || n%b!==0)
+    n++;
+
+  return {
+    text:`LCM of ${a} and ${b} = ?`,
+    answer:n
+  };
+
+}
+
+
+function integerQuestion() {
+
+  let a=random(-20,20);
+  let b=random(-20,20);
+
+  return {
+    text:`${a} + (${b}) = ?`,
+    answer:a+b
+  };
+
+}
+
+
+function percentage() {
+
+  let percent=random(5,50);
+  let number=random(2,20)*10;
+
+  return {
+    text:`${percent}% of ${number} = ?`,
+    answer:number*percent/100
+  };
+
+}
+
+
+function ratio() {
+
+  let a=random(2,8);
+  let b=random(2,8);
+  let m=random(2,10);
+
+  return {
+    text:`Ratio ${a}:${b}. If first = ${a*m}, second = ?`,
+    answer:b*m
+  };
+
+}
+
+
+function equation() {
+
+  let x=random(1,15);
+  let a=random(2,8);
+  let b=random(1,12);
+
+  return {
+    text:`${a}x + ${b} = ${a*x+b}`,
+    answer:x
+  };
+
+}
+
+
+function exponent() {
+
+  let base=random(2,9);
+  let power=random(2,3);
+
+  return {
+    text:`${base}^${power} = ?`,
+    answer:Math.pow(base,power)
+  };
+
+}
+
+
+function squareRoot() {
+
+  let n=random(2,15);
+
+  return {
+    text:`√${n*n} = ?`,
+    answer:n
+  };
+
+}
+
+
+function perimeter() {
+
+  let a=random(4,20);
+  let b=random(4,20);
+
+  return {
+    text:`Rectangle perimeter: ${a} × ${b}`,
+    answer:2*(a+b)
+  };
+
+}
+
+
+function area() {
+
+  let a=random(4,20);
+  let b=random(4,20);
+
+  return {
+    text:`Rectangle area: ${a} × ${b}`,
+    answer:a*b
+  };
+
+}
+
+
+function volume() {
+
+  let a=random(2,10);
+  let b=random(2,10);
+  let c=random(2,10);
+
+  return {
+    text:`Volume: ${a} × ${b} × ${c}`,
+    answer:a*b*c
+  };
+
+}
+
+
+function pythagorean() {
+
+  let a=random(3,8);
+  let b=random(3,8);
+
+  let c=Math.sqrt(a*a+b*b);
+
+  if(!Number.isInteger(c))
+    return pythagorean();
+
+  return {
+    text:`Right triangle: a=${a}, b=${b}. Find c.`,
+    answer:c
+  };
+
+}
+
+
+function probability() {
+
+  let total=random(4,12);
+  let favorable=random(1,total);
+
+  return {
+    text:`Probability = ${favorable}/${total}. What is the numerator?`,
+    answer:favorable
+  };
+
+}
+
+
+function mean() {
+
+  let a=random(1,10);
+  let b=random(1,10);
+  let c=random(1,10);
+
+  return {
+    text:`Mean of ${a}, ${b}, ${c} = ?`,
+    answer:(a+b+c)/3
+  };
+
+}
+
+
+/* =====================================
+   GENERATE QUESTION BY LEVEL
+===================================== */
+
+function generateQuestion() {
+
+  let group=Math.floor((level-1)/8);
+
+  if(group===0) return addition();
+  if(group===1) return subtraction();
+  if(group===2) return multiplication();
+  if(group===3) return division();
+  if(group===4) return factors();
+  if(group===5) return lcm();
+  if(group===6) return gcf();
+  if(group===7) return prime();
+  if(group===8) return integerQuestion();
+  if(group===9) return integerQuestion();
+  if(group===10) return percentage();
+  if(group===11) return ratio();
+  if(group===12) return ratio();
+  if(group===13) return equation();
+  if(group===14) return equation();
+  if(group===15) return equation();
+  if(group===16) return exponent();
+  if(group===17) return squareRoot();
+  if(group===18) return exponent();
+  if(group===19) return perimeter();
+  if(group===20) return area();
+  if(group===21) return volume();
+  if(group===22) return pythagorean();
+  if(group===23) return probability();
+  if(group===24) return mean();
+
+  /* Harder levels */
+
+  let choice=random(1,7);
+
+  if(choice===1) return equation();
+  if(choice===2) return percentage();
+  if(choice===3) return exponent();
+  if(choice===4) return pythagorean();
+  if(choice===5) return area();
+  if(choice===6) return volume();
+
+  return integerQuestion();
+}
+
+
+/* =====================================
+   UPDATE UI
+===================================== */
+
+function updateUI() {
+
+  document.getElementById("xp").innerText =
+    data.xp;
+
+  document.getElementById("coins").innerText =
+    data.coins;
+
+  document.getElementById("streak").innerText =
+    data.streak;
+
+  document.getElementById("rank").innerText =
+    getRank();
+
+  document.getElementById("level").innerText =
+    "Level "+level+" / "+TOTAL_LEVELS;
+
+  document.getElementById("topic").innerText =
+    getTopic(level);
+
+}
+
+
+/* =====================================
+   START LEVEL
+===================================== */
+
+function startLevel() {
+
+  questionNumber=0;
+  gameRunning=true;
+
+  document.getElementById("startButton")
+    .style.display="none";
+
+  document.getElementById("nextButton")
+    .style.display="none";
+
+  document.getElementById("submitButton")
+    .style.display="inline-block";
+
+  document.getElementById("result").innerText="";
+
+  showQuestion();
+
+}
+
+
+/* =====================================
+   SHOW QUESTION
+===================================== */
+
+function showQuestion() {
+
+  let q=generateQuestion();
+
+  correctAnswer=q.answer;
+
+  document.getElementById("question").innerText =
+    q.text;
+
+  document.getElementById("answer").value="";
+
+  document.getElementById("answer").focus();
+
+  document.getElementById("progressFill").style.width =
+    ((questionNumber/QUESTIONS_PER_LEVEL)*100)+"%";
+
+}
+
+
+/* =====================================
+   CHECK ANSWER
+===================================== */
+
+function checkAnswer() {
+
+  if(!gameRunning)
+    return;
+
+  let value=document.getElementById("answer").value;
+
+  if(value==="")
+    return;
+
+  let answer=Number(value);
+
+  if(Math.abs(answer-correctAnswer)<0.0001) {
+
+    data.correct++;
+    data.streak++;
+
+    if(data.streak>data.bestStreak)
+      data.bestStreak=data.streak;
+
+    addXP(25+data.streak*2);
+    addCoins(5+Math.min(data.streak,10));
+
+    document.getElementById("result").innerText =
+      "🔥 CORRECT! +XP +💎";
+
+  }
+
+  else {
+
+    data.wrong++;
+    data.streak=0;
+
+    document.getElementById("result").innerText =
+      "❌ Wrong! Answer: "+correctAnswer;
+
+  }
+
+  questionNumber++;
+
+  checkAchievements();
+
+  save();
+
+  if(questionNumber>=QUESTIONS_PER_LEVEL) {
+
+    finishLevel();
+
+    return;
+  }
+
+  setTimeout(()=>{
+
+    if(gameRunning)
+      showQuestion();
+
+  },600);
+
+}
+
+
+/* =====================================
+   FINISH LEVEL
+===================================== */
+
+function finishLevel() {
+
+  gameRunning=false;
+
+  document.getElementById("submitButton")
+    .style.display="none";
+
+  document.getElementById("progressFill")
+    .style.width="100%";
+
+  /* Level reward */
+
+  addXP(100);
+
+  addCoins(20);
+
+  if(level%10===0) {
+
+    addXP(500);
+    addCoins(100);
+
+    showCelebration(
+      "👑 BOSS DEFEATED!",
+      "You completed Level "+level+
+      "! Bonus: +500 XP and +100 Coins!"
+    );
+
+  }
+
+  else if(level%8===0) {
+
+    showCelebration(
+      "🎉 TOPIC COMPLETE!",
+      "You mastered "+getTopic(level)+"!"
+    );
+
+  }
+
+  if(level<TOTAL_LEVELS) {
+
+    level++;
+
+    data.level=level;
+
+    save();
+
+    document.getElementById("nextButton")
+      .style.display="inline-block";
+
+  }
+
+  else {
+
+    showCelebration(
+      "🏆 YOU WON!",
+      "You defeated all 500 levels!"
+    );
+
+  }
+
+  updateUI();
+
+}
+
+
+/* =====================================
+   NEXT LEVEL
+===================================== */
+
+function nextLevel() {
+
+  startLevel();
+
+}
+
+
+/* =====================================
+   CELEBRATION
+===================================== */
+
+function showCelebration(title,text) {
+
+  document.getElementById("celebrateTitle")
+    .innerText=title;
+
+  document.getElementById("celebrateText")
+    .innerText=text;
+
+  document.getElementById("celebration")
+    .style.display="flex";
+
+}
+
+
+function closeCelebration() {
+
+  document.getElementById("celebration")
+    .style.display="none";
+
+}
+
+
+/* =====================================
+   STATS
+===================================== */
+
+function showStats() {
+
+  let total=data.correct+data.wrong;
+
+  let accuracy=
+    total===0
+    ? 0
+    : Math.round(data.correct/total*100);
+
+  document.getElementById("statLevel").innerText=
+    level;
+
+  document.getElementById("statXP").innerText=
+    data.xp;
+
+  document.getElementById("statCoins").innerText=
+    data.coins;
+
+  document.getElementById("statCorrect").innerText=
+    data.correct;
+
+  document.getElementById("statWrong").innerText=
+    data.wrong;
+
+  document.getElementById("statAccuracy").innerText=
+    accuracy+"%";
+
+  document.getElementById("statBestStreak").innerText=
+    data.bestStreak;
+
+  document.getElementById("statRank").innerText=
+    getRank();
+
+  document.getElementById("statsPanel")
+    .style.display="block";
+
+  document.getElementById("achievementPanel")
+    .style.display="none";
+
+  document.getElementById("themePanel")
+    .style.display="none";
+
+}
+
+
+/* =====================================
+   ACHIEVEMENTS
+===================================== */
+
+function showAchievements() {
+
+  let html="";
+
+  achievementList.forEach(a=>{
+
+    let unlocked=
+      data.achievements.includes(a.id);
+
+    html+=`
+      <div class="achievement ${unlocked?"unlocked":""}">
+        ${unlocked?"🏆":"🔒"} ${a.name}
+      </div>
+    `;
+
+  });
+
+  document.getElementById("achievements")
+    .innerHTML=html;
+
+  document.getElementById("achievementPanel")
+    .style.display="block";
+
+  document.getElementById("statsPanel")
+    .style.display="none";
+
+  document.getElementById("themePanel")
+    .style.display="none";
+
+}
+
+
+/* =====================================
+   THEMES
+===================================== */
+
+function theme(name) {
+
+  if(name==="ocean") {
+
+    document.documentElement.style
+      .setProperty("--main","#008cff");
+
+    document.documentElement.style
+      .setProperty("--second","#00e0c6");
+
+    document.body.style.background=
+      "linear-gradient(135deg,#063970,#00a8cc)";
+
+  }
+
+  if(name==="forest") {
+
+    document.documentElement.style
+      .setProperty("--main","#16a34a");
+
+    document.documentElement.style
+      .setProperty("--second","#84cc16");
+
+    document.body.style.background=
+      "linear-gradient(135deg,#123d25,#4d7c0f)";
+
+  }
+
+  if(name==="sunset") {
+
+    document.documentElement.style
+      .setProperty("--main","#ff4d6d");
+
+    document.documentElement.style
+      .setProperty("--second","#ff9f1c");
+
+    document.body.style.background=
+      "linear-gradient(135deg,#7f1d1d,#f97316)";
+
+  }
+
+  if(name==="neon") {
+
+    document.documentElement.style
+      .setProperty("--main","#00ff88");
+
+    document.documentElement.style
+      .setProperty("--second","#ff00ff");
+
+    document.body.style.background=
+      "linear-gradient(135deg,#050505,#171717)";
+
+  }
+
+  if(name==="galaxy") {
+
+    document.documentElement.style
+      .setProperty("--main","#7657ff");
+
+    document.documentElement.style
+      .setProperty("--second","#00c6ff");
+
+    document.body.style.background=
+      "linear-gradient(135deg,#11142e,#29265f)";
+
+  }
+
+  data.theme=name;
+
+  save();
+
+}
+
+
+/* =====================================
+   LOAD SAVED THEME
+===================================== */
+
+theme(data.theme);
+
+updateUI();
+
+
+/* =====================================
+   ENTER KEY
+===================================== */
+
+document.getElementById("answer")
+.addEventListener("keydown",function(e){
+
+  if(e.key==="Enter")
+    checkAnswer();
+
+});
+
+</script>
+
+</body>
+</html>
